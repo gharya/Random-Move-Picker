@@ -6,8 +6,10 @@ params = {"api_key": api_key}
 movie = "https://api.themoviedb.org/3/genre/movie/list"
 show = "https://api.themoviedb.org/3/genre/tv/list"
 
+
 print("Do you want a movie, tv show, or anime?")
 choice = input().lower()
+
 
 
 
@@ -50,28 +52,29 @@ if choice == "movie":
                 print("\nHere are some popular picks:")
                 for movie in random_movies:
                     print("-", movie["title"])
-                    break
-
+                break
 
 
     
 ########## TV SHOW SELECTION ##########
-
-if choice == "tv" or "show" or "tv show":
-    showGenre = requests.get(show, params=params).json()["genres"]
-
-    for g in showGenre:
+if choice == "tv" or choice == "show" or choice == "tv show":    
+    showGenres = requests.get(show, params=params).json()["genres"]
+    print(showGenres)
+    # print genres
+    for g in showGenres:
         print(g["name"])
+
+    # make a simple list of names
+    showGenreNames = [g["name"] for g in showGenres]
     print("What ya feelin?")
 
-    showGenreNames = [g["name"] for g in showGenre]
-
-    showGenreChoice = input().lower
+    showGenreChoice = input().title()
 
     if showGenreChoice in showGenreNames:
-        for g in showGenre:
-            if g['name'] == showGenreChoice:
-                selected_id = g['id']
+        # find the matching ID
+        for g in showGenres:
+            if g["name"] == showGenreChoice:
+                selected_id = g["id"]
                 discover_url = "https://api.themoviedb.org/3/discover/tv"
 
                 discover_params = {
@@ -84,15 +87,30 @@ if choice == "tv" or "show" or "tv show":
                 response = requests.get(discover_url, params=discover_params).json()
                 results = response["results"]
 
-                # pick 5 random shows from this list (or fewer if not enough)
+                # pick 5 random movies from this list (or fewer if not enough)
                 num_to_pick = min(5, len(results))
-                random_show = random.sample(results, num_to_pick)
+                random_movies = random.sample(results, num_to_pick)
 
                 print("\nHere are some popular picks:")
-                for show in random_show:
-                    print("-", show["title"])
+                for show in random_movies:
+                    print("-", show["name"])
+                break
 
+
+########## ANIME SHOW SELECTION ###########
+anime_api_key = "0ae1dc12a28c4d344cb672cb4fa6115f"
+headers = {"X-MAL-CLIENT-ID": anime_api_key}
+
+if choice == "anime":
+    print("Which year and season would you want this anime to be released in?")
+    yearPicked = input("Year: ")
+    seasonPicked = input("Season (winter, spring, summer, fall): ")
+    anime_api = "https://api.myanimelist.net/v2/anime/season/" + yearPicked + "/" + seasonPicked   
     
+    anime_list = random.sample(requests.get(anime_api, headers=headers).json()["data"], 5)
+
+    for a in anime_list:
+        print("-", a["node"]["title"])
 
 
 
