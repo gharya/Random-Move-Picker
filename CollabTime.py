@@ -1,7 +1,7 @@
 import requests
 import random
 
-api_key = "be1d306198caf5fb5c7cc5b48f088da3"
+api_key = "x"
 params = {"api_key": api_key}
 movie = "https://api.themoviedb.org/3/genre/movie/list"
 show = "https://api.themoviedb.org/3/genre/tv/list"
@@ -98,7 +98,7 @@ if choice == "tv" or choice == "show" or choice == "tv show":
 
 
 ########## ANIME SHOW SELECTION ###########
-anime_api_key = "0ae1dc12a28c4d344cb672cb4fa6115f"
+anime_api_key = "x"
 headers = {"X-MAL-CLIENT-ID": anime_api_key}
 
 if choice == "anime":
